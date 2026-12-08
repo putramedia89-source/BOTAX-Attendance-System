@@ -1,0 +1,1443 @@
+﻿
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102A43">
+
+  <title>BOTAX | Attendance Management System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+
+<body>
+
+  <!-- =====================================
+       LOGIN
+  ====================================== -->
+
+  <section id="loginPage" class="login-page">
+    <div class="login-container">
+
+      <div class="login-brand-panel">
+        <div class="login-brand-content">
+
+          <div class="login-logo">
+  <img
+    src="./assets/images/botax-logo.webp"
+    alt="BOTAX Consulting Indonesia"
+  >
+</div>
+
+          <div class="login-brand-name">
+            <strong>BOTAX</strong>
+            <small>CONSULTING INDONESIA</small>
+          </div>
+
+          <div class="login-brand-divider"></div>
+
+          <div class="login-brand-heading">
+            <span>ATTENDANCE MANAGEMENT SYSTEM</span>
+            <h1>Smart Attendance.<br>Better Management.</h1>
+            <p>
+              Sistem manajemen kehadiran karyawan
+              PT Botax Consulting Indonesia yang
+              terintegrasi dengan teknologi Face Recognition
+              dan Barcode.
+            </p>
+          </div>
+
+          <div class="login-features">
+
+            <div class="login-feature">
+              <span class="feature-icon">01</span>
+              <div>
+                <strong>Face Recognition</strong>
+                <small>Verifikasi kehadiran otomatis</small>
+              </div>
+            </div>
+
+            <div class="login-feature">
+              <span class="feature-icon">02</span>
+              <div>
+                <strong>Barcode Attendance</strong>
+                <small>Absensi cepat dan praktis</small>
+              </div>
+            </div>
+
+            <div class="login-feature">
+              <span class="feature-icon">03</span>
+              <div>
+                <strong>Real-time Monitoring</strong>
+                <small>Pemantauan kehadiran terintegrasi</small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="login-brand-footer">
+          <span>BOTAX CONSULTING INDONESIA</span>
+          <span>ATTENDANCE SYSTEM &copy; 2026</span>
+        </div>
+      </div>
+
+      <div class="login-form-panel">
+        <div class="login-form-wrapper">
+
+          <div class="login-form-top">
+            <span class="login-security-icon">&#10022;</span>
+            <span id="loginAccessLabel">SECURE ADMIN ACCESS</span>
+          </div>
+
+          <div class="login-heading">
+            <span class="login-eyebrow" id="loginEyebrow">
+              ADMINISTRATOR PORTAL
+            </span>
+
+            <h2 id="loginHeading">Welcome Back</h2>
+
+            <p id="loginDescription">
+              Silakan masuk menggunakan akun administrator
+              untuk mengakses sistem absensi BOTAX.
+            </p>
+          </div>
+
+          <div class="portal-switch">
+            <button type="button" id="adminLoginTab" class="portal-tab active">
+              Administrator
+            </button>
+
+            <button type="button" id="employeeLoginTab" class="portal-tab">
+              Karyawan
+            </button>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label id="loginIdentityLabel" for="email">
+                Email Administrator
+              </label>
+
+              <div class="input-wrapper">
+                <span class="input-icon" id="loginIdentityIcon">&#9993;</span>
+
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  autocomplete="username"
+                  placeholder="admin@botax.co.id"
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+
+              <div class="input-wrapper">
+                <span class="input-icon">&#128274;</span>
+
+                <input
+                  id="password"
+                  type="password"
+                  required
+                  autocomplete="current-password"
+                  placeholder="Masukkan password"
+                >
+              </div>
+            </div>
+
+            <button type="submit" id="loginButton" class="login-submit-button">
+              <span id="loginButtonText">Masuk Dashboard</span>
+              <span class="login-button-arrow">→</span>
+            </button>
+
+            <p id="loginMessage" class="message"></p>
+          </form>
+
+          <div class="login-form-footer">
+            <div class="login-encryption">
+              <span>â—</span>
+              Secure Authentication
+            </div>
+
+            <p id="loginFooterText">
+              Akses khusus administrator BOTAX.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================
+       ADMIN APPLICATION
+  ====================================== -->
+
+  <div id="adminPage" class="app hidden">
+
+    <aside class="sidebar">
+
+      <div class="sidebar-brand">
+  <div class="brand-mark">
+    <img src="./assets/images/botax-logo.webp" alt="BOTAX Logo">
+  </div>
+  <div>
+    <strong>BOTAX</strong>
+    <small>Attendance System</small>
+  </div>
+</div>
+
+      <div class="nav-label">MENU UTAMA</div>
+
+      <button class="nav-item active" data-page="dashboard" type="button">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="11" width="7" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="8" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-item" data-page="employees" type="button">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Data Karyawan</span>
+      </button>
+
+      <button class="nav-item" data-page="import" type="button">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Import Excel</span>
+      </button>
+
+      <button class="nav-item" data-page="face" type="button">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+        <span>Face Recognition</span>
+      </button>
+      <button class="nav-item" data-page="barcode" type="button">
+        <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h2v16H4zM9 4v16M13 4v16M17 4v16M21 4h-1v16h1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <span>Absensi Barcode</span>
+      </button>
+
+      <div class="sidebar-bottom">
+        <div class="admin-info">
+          <div class="admin-avatar">A</div>
+          <div>
+            <strong id="adminName">Administrator</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+
+        <button id="logoutButton" class="logout-button" type="button">
+          <span>↪</span>
+          Keluar
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p>BOTAX Consulting Indonesia</p>
+        </div>
+
+        <div class="topbar-right">
+          <span class="online-indicator"></span>
+          <span class="online-status">Sistem Online</span>
+        </div>
+      </header>
+
+
+      <!-- DASHBOARD ADMIN -->
+
+      <section id="dashboardSection" class="page-section">
+
+        <div class="welcome">
+          <div>
+            <span class="welcome-label">ADMINISTRATOR DASHBOARD</span>
+            <h2>Selamat Datang, Administrator</h2>
+            <p>
+              Kelola data karyawan dan sistem absensi
+              BOTAX Consulting Indonesia.
+            </p>
+          </div>
+
+          <div class="welcome-decoration">
+            <span>BOTAX</span>
+            <small>ATTENDANCE SYSTEM</small>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Total Karyawan</span>
+              <span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6m3-3h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </div>
+            <strong id="totalEmployees">0</strong>
+            <small>Data terdaftar</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Karyawan Aktif</span>
+              <span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+            <strong id="activeEmployees">0</strong>
+            <small>Status aktif</small>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>Karyawan Nonaktif</span>
+              <span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            </div>
+            <strong id="inactiveEmployees">0</strong>
+            <small>Status nonaktif</small>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Karyawan Terbaru</h3>
+              <p>Daftar karyawan yang terakhir ditambahkan</p>
+            </div>
+
+            <button class="secondary-button" data-goto="employees" type="button">
+              Lihat Semua →
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>ID Karyawan</th>
+                  <th>Nama Lengkap</th>
+                  <th>Divisi</th>
+                  <th>Barcode</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="recentEmployees">
+                <tr>
+                  <td colspan="6">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- DATA KARYAWAN -->
+
+      <section id="employeesSection" class="page-section hidden">
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Data Karyawan</h3>
+              <p>
+                Kelola seluruh data karyawan
+                BOTAX Consulting Indonesia
+              </p>
+            </div>
+
+            <div class="employee-actions">
+              <button class="secondary-button" data-goto="import" type="button">
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+    <path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
+  </svg>
+  Import Excel
+</button>
+
+              <button class="primary-button" id="addEmployeeButton" type="button">
+                + Tambah Karyawan
+              </button>
+            </div>
+          </div>
+
+          <div class="search-wrapper">
+  <span class="search-icon">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"/>
+      <path d="m16 16 5 5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"/>
+    </svg>
+  </span>
+            <input
+              id="employeeSearch"
+              class="search-input"
+              type="search"
+              placeholder="Cari ID karyawan atau nama..."
+            >
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>ID Karyawan</th>
+                  <th>Nama Lengkap</th>
+                  <th>Divisi</th>
+                  <th>Jabatan</th>
+                  <th>Barcode</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody id="employeeTable">
+                <tr>
+                  <td colspan="8">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p id="employeeMessage" class="message"></p>
+        </div>
+
+      </section>
+
+
+      <!-- IMPORT EXCEL -->
+
+      <section id="importSection" class="page-section hidden">
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Import Data Karyawan</h3>
+              <p>Tambahkan banyak karyawan melalui file Excel</p>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong>Perhatian</strong>
+            <p>
+              Gunakan template BOTAX. Setiap karyawan harus
+              memiliki ID unik dan password awal minimal
+              8 karakter. Password awal digunakan untuk
+              membuat akun login karyawan.
+            </p>
+          </div>
+
+          <div class="upload-area">
+            <div class="upload-icon">
+  <svg viewBox="0 0 24 24" width="25" height="25"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 16V4"/>
+    <path d="m7 9 5-5 5 5"/>
+    <path d="M4 16v4h16v-4"/>
+  </svg>
+</div>
+            <h3>Pilih File Excel</h3>
+            <p>Format .xlsx atau .xls, maksimal 5 MB</p>
+            <input type="file" id="excelFile" accept=".xlsx,.xls">
+          </div>
+
+          <div id="previewArea" class="hidden">
+            <div class="panel-heading">
+              <div>
+                <h3>Pratinjau Data</h3>
+                <p id="previewCount">0 data ditemukan</p>
+              </div>
+
+              <button id="uploadButton" class="primary-button" type="button">
+                Upload ke Database
+              </button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>ID Karyawan</th>
+                    <th>Nama Lengkap</th>
+                    <th>Divisi</th>
+                    <th>Jabatan</th>
+                  </tr>
+                </thead>
+                <tbody id="previewTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <p id="importMessage" class="message"></p>
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           FACE RECOGNITION ADMIN
+      ====================================== -->
+
+      <section id="barcodeSection" class="page-section hidden">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Absensi Barcode</h3>
+              <p>Scan barcode kartu digital karyawan untuk mencatat kehadiran</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="barcodeAttendanceMode">Jenis Absensi</label>
+            <select id="barcodeAttendanceMode">
+              <option value="clock-in">Absen Masuk</option>
+              <option value="clock-out">Absen Pulang</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="barcodeInput">Scan Barcode Karyawan</label>
+            <input
+              type="text"
+              id="barcodeInput"
+              placeholder="Arahkan scanner ke barcode karyawan..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div id="barcodeStatusMessage" class="message hidden"></div>
+          <div id="barcodeEmployeeResult"></div>
+        </div>
+      </section>
+      <section id="faceSection" class="page-section hidden">
+
+        <div class="panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Face Recognition Attendance</h3>
+              <p>
+                Sistem pengenalan wajah untuk absensi karyawan BOTAX
+              </p>
+            </div>
+            <span class="online-status">ADMIN ACCESS</span>
+          </div>
+
+          <div class="notice">
+            <strong>Petunjuk Penggunaan</strong>
+            <p>
+              Pastikan karyawan berdiri di depan kamera dengan
+              pencahayaan yang cukup. Registrasi wajah dan proses
+              absensi hanya dapat dilakukan oleh Administrator.
+            </p>
+          </div>
+
+          <div class="face-camera-layout">
+
+            <div class="face-camera-panel">
+
+              <div class="face-camera-header">
+                <div>
+                  <h3>Kamera Absensi</h3>
+                  <p id="faceCameraStatus">Kamera belum diaktifkan</p>
+                </div>
+                <span id="faceCameraIndicator" class="online-indicator"></span>
+              </div>
+
+              <div class="face-video-container">
+                <video
+                  id="faceVideo"
+                  autoplay
+                  muted
+                  playsinline
+                ></video>
+
+                <canvas id="faceCanvas"></canvas>
+
+                <div id="faceCameraPlaceholder" class="face-camera-placeholder">
+                  <div class="face-camera-placeholder-icon">
+  <svg viewBox="0 0 24 24" width="30" height="30"
+       fill="none" stroke="currentColor" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="6" width="18" height="14" rx="2"/>
+    <circle cx="12" cy="13" r="3"/>
+    <path d="m8 6 1.5-2h5L16 6"/>
+  </svg>
+</div>
+                  <strong>Kamera Belum Aktif</strong>
+                  <small>Aktifkan kamera untuk memulai</small>
+                </div>
+              </div>
+
+              <div class="face-camera-controls">
+                <div class="form-group">
+                  <label for="faceCameraSelect">Pilih Kamera</label>
+                  <select id="faceCameraSelect">
+                    <option value="">Memuat daftar kamera...</option>
+                  </select>
+                </div>
+
+                <div class="face-camera-buttons">
+                  <button
+                    type="button"
+                    id="startFaceCamera"
+                    class="primary-button"
+                  >
+                    Aktifkan Kamera
+                  </button>
+
+                  <button
+                    type="button"
+                    id="stopFaceCamera"
+                    class="secondary-button"
+                    disabled
+                  >
+                    Matikan Kamera
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="face-operation-panel">
+
+              <div class="face-operation-card">
+                <h3>Registrasi Wajah</h3>
+                <p>
+                  Pilih karyawan yang akan didaftarkan data wajahnya.
+                </p>
+
+                <div class="form-group">
+                  <label for="faceEmployeeSelect">Pilih Karyawan</label>
+                  <select id="faceEmployeeSelect">
+                    <option value="">Pilih karyawan...</option>
+                  </select>
+                </div>
+
+                <div id="faceRegistrationStatus" class="notice">
+                  Status registrasi wajah belum diperiksa.
+                </div>
+
+                <button
+                  type="button"
+                  id="registerFaceButton"
+                  class="primary-button"
+                  disabled
+                >
+                  Daftarkan Wajah
+                </button>
+              </div>
+
+              <div class="face-operation-card">
+                <h3>Proses Absensi</h3>
+                <p>
+                  Pastikan karyawan sudah terdaftar dalam sistem
+                  pengenalan wajah.
+                </p>
+
+                <div class="form-group">
+                  <label for="faceAttendanceMode">Jenis Absensi</label>
+                  <select id="faceAttendanceMode">
+                    <option value="clock-in">Absen Masuk</option>
+                    <option value="clock-out">Absen Pulang</option>
+                  </select>
+                </div>
+
+                
+<div id="faceDetectionStatus" class="notice">
+  Kamera belum aktif. Aktifkan kamera untuk memulai deteksi otomatis.
+</div>
+
+<div id="facePendingInfo" class="notice hidden">
+  Wajah karyawan belum dikenali.
+</div>
+
+<button
+  type="button"
+  id="scanFaceButton"
+  class="secondary-button"
+  disabled
+>
+  Deteksi Wajah Sekarang
+</button>
+
+<button
+  type="button"
+  id="confirmFaceAttendanceButton"
+  class="primary-button"
+  disabled
+>
+  Konfirmasi Absensi
+</button>
+
+              </div>
+
+            </div>
+          </div>
+
+          <div class="face-result-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Hasil Pengenalan Wajah</h3>
+                <p>Informasi karyawan yang terdeteksi</p>
+              </div>
+            </div>
+
+            <div id="faceResultContent" class="face-result-content">
+              <div class="face-result-empty">
+                <span>
+  <svg viewBox="0 0 24 24" width="30" height="30"
+       fill="none" stroke="currentColor" stroke-width="1.8"
+       stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="6" width="18" height="14" rx="2"/>
+    <circle cx="12" cy="13" r="3"/>
+    <path d="m8 6 1.5-2h5L16 6"/>
+  </svg>
+</span>
+                <strong>Belum Ada Hasil Pengenalan</strong>
+                <small>
+                  Hasil identifikasi karyawan akan muncul di sini.
+                </small>
+              </div>
+            </div>
+
+            <p id="faceMessage" class="message"></p>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- =====================================
+       EMPLOYEE APPLICATION
+  ====================================== -->
+
+  <div id="employeePage" class="employee-app hidden">
+
+    <aside class="employee-sidebar">
+
+      <div class="sidebar-brand">
+  <div class="brand-mark">
+    <img src="./assets/images/botax-logo.webp" alt="BOTAX Logo">
+  </div>
+  <div>
+    <strong>BOTAX</strong>
+    <small>Employee Portal</small>
+  </div>
+</div>
+
+      <div class="nav-label">PORTAL KARYAWAN</div>
+
+      <div class="employee-sidebar-profile">
+        <div class="employee-avatar" id="employeeAvatar">K</div>
+        <div>
+          <strong id="employeeSidebarName">Nama Karyawan</strong>
+          <small id="employeeSidebarNumber">ID Karyawan</small>
+        </div>
+      </div>
+
+      <div class="employee-menu-label">MENU</div>
+
+      <button
+        type="button"
+        class="employee-nav-item active"
+        data-employee-page="overview"
+      >
+        <span>â–¦</span>
+        Dashboard Saya
+      </button>
+
+      <button
+        type="button"
+        class="employee-nav-item"
+        data-employee-page="identity"
+      >
+        <span>â–¤</span>
+        Kartu Digital
+      </button>
+
+      <button
+        type="button"
+        class="employee-nav-item"
+        data-employee-page="history"
+      >
+        <span>â—·</span>
+        Riwayat Absensi
+      </button>
+
+      <!-- MENU BARU: PROFIL SAYA -->
+
+      <button
+        type="button"
+        class="employee-nav-item"
+        data-employee-page="profile"
+      >
+        <span>â™™</span>
+        Profil Saya
+      </button>
+
+      <!-- MENU BARU: REGISTRASI FACE ID -->
+
+      <button
+        type="button"
+        class="employee-nav-item"
+        data-employee-page="face"
+      >
+        <span>â—Ž</span>
+        Registrasi Face ID
+      </button>
+
+      <div class="employee-sidebar-bottom">
+        <div class="employee-sidebar-footer">
+          <span class="online-indicator"></span>
+          Portal Karyawan Aktif
+        </div>
+
+        <button
+          type="button"
+          id="employeeLogoutButton"
+          class="logout-button"
+        >
+          <span>↪</span>
+          Keluar
+        </button>
+      </div>
+
+    </aside>
+
+
+    <main class="employee-main-content">
+
+      <header class="employee-topbar">
+        <div>
+          <span class="employee-topbar-label">BOTAX CONSULTING INDONESIA</span>
+          <h2 id="employeePageTitle">Dashboard Saya</h2>
+        </div>
+
+        <div class="employee-topbar-user">
+          <div class="employee-avatar small" id="employeeTopAvatar">K</div>
+          <div>
+            <strong id="employeeTopName">Nama Karyawan</strong>
+            <small>Karyawan</small>
+          </div>
+        </div>
+      </header>
+
+
+      <!-- DASHBOARD KARYAWAN -->
+
+      <section id="employeeOverviewSection" class="employee-page-section">
+
+        <div class="employee-welcome">
+          <div>
+            <span class="welcome-label">EMPLOYEE DASHBOARD</span>
+            <h2>
+              Selamat Datang,
+              <span id="employeeWelcomeName">Karyawan</span>
+            </h2>
+            <p>
+              Pantau informasi pribadi dan riwayat
+              kehadiran Anda di BOTAX Consulting Indonesia.
+            </p>
+          </div>
+
+          <div class="employee-welcome-mark">BOTAX</div>
+        </div>
+
+        <div class="employee-stats-grid">
+
+          <div class="employee-stat-card">
+            <span>Total Kehadiran</span>
+            <strong id="employeeTotalAttendance">0</strong>
+            <small>Catatan absensi</small>
+          </div>
+
+          <div class="employee-stat-card">
+            <span>Hadir Hari Ini</span>
+            <strong id="employeeTodayStatus">-</strong>
+            <small>Status kehadiran</small>
+          </div>
+
+          <div class="employee-stat-card">
+            <span>Divisi</span>
+            <strong id="employeeDivisionStat">-</strong>
+            <small>Divisi pekerjaan</small>
+          </div>
+
+        </div>
+
+        <div class="employee-content-grid">
+
+          <div class="panel employee-profile-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Informasi Karyawan</h3>
+                <p>Informasi akun pribadi Anda</p>
+              </div>
+            </div>
+
+            <div class="employee-profile-details">
+
+              <div class="employee-detail-row">
+                <span>ID Karyawan</span>
+                <strong id="employeeProfileNumber">-</strong>
+              </div>
+
+              <div class="employee-detail-row">
+                <span>Nama Lengkap</span>
+                <strong id="employeeProfileName">-</strong>
+              </div>
+
+              <div class="employee-detail-row">
+                <span>Divisi</span>
+                <strong id="employeeProfileDivision">-</strong>
+              </div>
+
+              <div class="employee-detail-row">
+                <span>Jabatan</span>
+                <strong id="employeeProfilePosition">-</strong>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="panel employee-barcode-preview">
+            <div class="panel-heading">
+              <div>
+                <h3>Barcode Saya</h3>
+                <p>Barcode identitas karyawan</p>
+              </div>
+            </div>
+
+            <div class="employee-barcode-box">
+              <svg id="employeeBarcodePreview"></svg>
+              <strong id="employeeBarcodeNumber">-</strong>
+            </div>
+
+            <button
+              type="button"
+              class="secondary-button"
+              data-employee-goto="identity"
+            >
+              Lihat Kartu Digital →
+            </button>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Riwayat Absensi Terbaru</h3>
+              <p>Catatan kehadiran terakhir Anda</p>
+            </div>
+
+            <button
+              type="button"
+              class="secondary-button"
+              data-employee-goto="history"
+            >
+              Lihat Semua →
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Jam Masuk</th>
+                  <th>Jam Pulang</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="employeeRecentAttendance">
+                <tr>
+                  <td colspan="4">Memuat riwayat absensi...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- KARTU DIGITAL -->
+
+      <section id="employeeIdentitySection" class="employee-page-section hidden">
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Kartu Identitas Digital</h3>
+              <p>Kartu identitas karyawan BOTAX Consulting Indonesia</p>
+            </div>
+          </div>
+
+          <div class="digital-card-area">
+
+            <div class="digital-employee-card">
+
+              <div class="digital-card-header">
+                <div class="digital-card-logo">B</div>
+                <div>
+                  <strong>BOTAX</strong>
+                  <small>CONSULTING INDONESIA</small>
+                </div>
+                <span>EMPLOYEE CARD</span>
+              </div>
+
+              <div class="digital-card-body">
+
+                <div class="digital-card-avatar" id="employeeCardAvatar">
+                  K
+                </div>
+
+                <div class="digital-card-info">
+                  <span>EMPLOYEE NAME</span>
+                  <h2 id="employeeCardName">Nama Karyawan</h2>
+
+                  <div class="digital-card-meta">
+
+                    <div>
+                      <small>EMPLOYEE ID</small>
+                      <strong id="employeeCardNumber">-</strong>
+                    </div>
+
+                    <div>
+                      <small>DIVISION</small>
+                      <strong id="employeeCardDivision">-</strong>
+                    </div>
+
+                    <div>
+                      <small>POSITION</small>
+                      <strong id="employeeCardPosition">-</strong>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="digital-card-barcode">
+                <svg id="employeeBarcodeCard"></svg>
+                <strong id="employeeCardBarcodeText">-</strong>
+              </div>
+
+              <div class="digital-card-footer">
+                <span>OFFICIAL EMPLOYEE IDENTITY</span>
+                <span>BOTAX ATTENDANCE SYSTEM</span>
+              </div>
+
+            </div>
+
+            <p class="digital-card-note">
+              Kartu ini merupakan identitas digital pribadi.
+              Barcode hanya berlaku untuk akun karyawan terkait.
+            </p>
+
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- RIWAYAT ABSENSI -->
+
+      <section id="employeeHistorySection" class="employee-page-section hidden">
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Riwayat Absensi Saya</h3>
+              <p>Daftar kehadiran berdasarkan akun Anda</p>
+            </div>
+          </div>
+
+          <div class="employee-history-summary">
+            <span>Total data:</span>
+            <strong id="employeeHistoryCount">0</strong>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Tanggal</th>
+                  <th>Jam Masuk</th>
+                  <th>Metode Masuk</th>
+                  <th>Jam Pulang</th>
+                  <th>Metode Pulang</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="employeeAttendanceTable">
+                <tr>
+                  <td colspan="7">Memuat riwayat absensi...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p id="employeePortalMessage" class="message"></p>
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           PROFIL SAYA
+      ====================================== -->
+
+      <section id="employeeProfileSection" class="employee-page-section hidden">
+
+        <div class="panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Profil Saya</h3>
+              <p>Kelola foto profil dan informasi pribadi Anda</p>
+            </div>
+          </div>
+
+          <div class="employee-profile-photo-layout">
+
+            <div class="employee-profile-photo-preview">
+
+              <img
+                id="employeeProfilePhoto"
+                src=""
+                alt="Foto Profil Karyawan"
+                class="hidden"
+              >
+
+              <div id="employeeProfilePhotoPlaceholder">
+                K
+              </div>
+
+            </div>
+
+            <div class="employee-profile-photo-info">
+
+              <h3 id="employeePhotoName">Nama Karyawan</h3>
+              <p id="employeePhotoNumber">ID Karyawan</p>
+
+              <p>
+                Gunakan foto yang jelas dan memperlihatkan wajah Anda.
+                Format JPG, PNG, atau WEBP dengan ukuran maksimal 5 MB.
+              </p>
+
+              <input
+                type="file"
+                id="employeeProfilePhotoInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+              >
+
+              <div class="employee-profile-photo-actions">
+
+                <button
+                  type="button"
+                  id="chooseEmployeePhoto"
+                  class="primary-button"
+                >
+                  Pilih Foto
+                </button>
+
+                <button
+                  type="button"
+                  id="uploadEmployeePhoto"
+                  class="secondary-button"
+                  disabled
+                >
+                  Simpan Foto
+                </button>
+
+                <button
+                  type="button"
+                  id="deleteEmployeePhoto"
+                  class="secondary-button"
+                  disabled
+                >
+                  Hapus Foto
+                </button>
+
+              </div>
+
+              <p id="employeePhotoMessage" class="message"></p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           REGISTRASI FACE ID KARYAWAN
+      ====================================== -->
+
+      <section id="employeeFaceSection" class="employee-page-section hidden">
+
+        <div class="panel">
+
+          <div class="panel-heading">
+            <div>
+              <h3>Registrasi Face ID</h3>
+              <p>Daftarkan wajah Anda untuk kebutuhan identifikasi kehadiran BOTAX</p>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong>Informasi Registrasi</strong>
+            <p>
+              Registrasi Face ID dilakukan melalui akun pribadi Anda.
+              Data wajah digunakan untuk identifikasi oleh sistem absensi
+              yang dioperasikan Administrator. Registrasi ini bukan
+              fasilitas untuk melakukan absensi mandiri.
+            </p>
+          </div>
+
+          <div class="employee-face-layout">
+
+            <div class="employee-face-camera">
+
+              <div class="face-video-container">
+
+                <video
+                  id="employeeFaceVideo"
+                  autoplay
+                  muted
+                  playsinline
+                ></video>
+
+                <div
+                  id="employeeFacePlaceholder"
+                  class="face-camera-placeholder"
+                >
+                  <div class="face-camera-placeholder-icon">â—Ž</div>
+                  <strong>Kamera Belum Aktif</strong>
+                  <small>Aktifkan kamera untuk registrasi wajah</small>
+                </div>
+
+              </div>
+
+              <div class="form-group">
+                <label for="employeeFaceCameraSelect">Pilih Kamera</label>
+
+                <select id="employeeFaceCameraSelect">
+                  <option value="">Kamera otomatis</option>
+                </select>
+              </div>
+
+              <div class="face-camera-buttons">
+
+                <button
+                  type="button"
+                  id="startEmployeeFaceCamera"
+                  class="primary-button"
+                >
+                  Aktifkan Kamera
+                </button>
+
+                <button
+                  type="button"
+                  id="stopEmployeeFaceCamera"
+                  class="secondary-button"
+                  disabled
+                >
+                  Matikan Kamera
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="employee-face-information">
+
+              <h3>Status Face ID</h3>
+
+              <div id="employeeFaceStatus" class="notice">
+                Memeriksa status registrasi Face ID...
+              </div>
+
+              <p>
+                Pastikan wajah terlihat jelas, pencahayaan cukup,
+                dan hanya wajah Anda yang berada di depan kamera.
+              </p>
+
+              <button
+                type="button"
+                id="registerEmployeeFaceButton"
+                class="primary-button"
+                disabled
+              >
+                Daftarkan Face ID Saya
+              </button>
+
+              <p id="employeeFaceMessage" class="message"></p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- =====================================
+       MODAL TAMBAH / EDIT KARYAWAN
+  ====================================== -->
+
+  <div id="employeeModal" class="modal-overlay hidden">
+
+    <div class="modal-card">
+
+      <div class="modal-heading">
+        <div>
+          <h3 id="employeeModalTitle">Tambah Karyawan</h3>
+          <p>Lengkapi informasi karyawan BOTAX</p>
+        </div>
+
+        <button
+          type="button"
+          id="closeEmployeeModal"
+          class="close-button"
+        >
+          Ã—
+        </button>
+      </div>
+
+      <form id="employeeForm">
+
+        <input type="hidden" id="editEmployeeId">
+
+        <label for="formEmployeeNumber">ID Karyawan</label>
+
+        <input
+          id="formEmployeeNumber"
+          required
+          autocomplete="off"
+          placeholder="Contoh: BCI002"
+        >
+
+        <small id="employeeNumberHint">
+          ID digunakan sebagai identitas login karyawan.
+        </small>
+
+        <label for="formFullName">Nama Lengkap</label>
+
+        <input
+          id="formFullName"
+          required
+          autocomplete="name"
+          placeholder="Nama lengkap karyawan"
+        >
+
+        <label for="formDivision">Divisi</label>
+
+        <input
+          id="formDivision"
+          placeholder="Contoh: IT"
+        >
+
+        <label for="formPosition">Jabatan</label>
+
+        <input
+          id="formPosition"
+          placeholder="Contoh: Staff IT"
+        >
+
+        <div id="passwordField">
+          <label for="formPassword">Password Awal</label>
+
+          <input
+            id="formPassword"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            placeholder="Minimal 8 karakter"
+          >
+
+          <small>
+            Password digunakan untuk login pertama karyawan.
+          </small>
+        </div>
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            id="cancelEmployeeButton"
+            class="secondary-button"
+          >
+            Batal
+          </button>
+
+          <button
+            type="submit"
+            id="saveEmployeeButton"
+            class="primary-button"
+          >
+            Simpan Karyawan
+          </button>
+
+        </div>
+
+        <p id="employeeFormMessage" class="message"></p>
+
+      </form>
+    </div>
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="./assets/js/app.js"></script>
+
+</body>
+</html>
+
+
+
