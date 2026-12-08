@@ -1,0 +1,12 @@
+
+node_modules/
+.env
+.env.*
+!.env.example
+
+serviceAccountKey.json
+*.log
+# Backup lokal, tidak perlu masuk deployment
+*.backup
+*.backup-*
+*.bak
