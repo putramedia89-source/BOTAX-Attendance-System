@@ -4012,3 +4012,210 @@ body {
 .employee-main-content .employee-panel {
   background-color: #ffffff;
 }
+
+/* =====================================
+   BOTAX MOBILE RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* LOGIN */
+  .login-page {
+    min-height: 100dvh;
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .login-container {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+
+  .login-brand-panel {
+    padding: 25px 22px;
+  }
+
+  .login-brand-heading h1 {
+    font-size: 27px;
+  }
+
+  .login-features,
+  .login-brand-footer,
+  .login-brand-divider {
+    display: none;
+  }
+
+  .login-brand-heading p {
+    font-size: 12px;
+  }
+
+  .login-form-panel {
+    padding: 28px 22px;
+  }
+
+  .login-form-top {
+    margin-bottom: 25px;
+  }
+
+  /* ADMIN LAYOUT */
+  .app {
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 12px;
+    position: relative;
+  }
+
+  .sidebar-brand {
+    padding: 5px 8px 12px;
+    margin-bottom: 12px;
+  }
+
+  .sidebar .nav-label {
+    margin-bottom: 8px;
+  }
+
+  .sidebar {
+    gap: 5px;
+  }
+
+  .nav-item {
+    width: 100%;
+    min-height: 42px;
+    margin-bottom: 4px;
+  }
+
+  .sidebar-bottom {
+    margin-top: 8px;
+    padding-top: 10px;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 18px 14px;
+  }
+
+  .topbar {
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .topbar h2 {
+    font-size: 20px;
+  }
+
+  .welcome {
+    min-height: auto;
+    padding: 22px 18px;
+    gap: 12px;
+  }
+
+  .welcome h2 {
+    font-size: 19px;
+  }
+
+  .welcome-decoration {
+    font-size: 22px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 17px;
+  }
+
+  .panel {
+    padding: 15px;
+    overflow-x: auto;
+  }
+
+  .panel table {
+    min-width: 560px;
+  }
+
+  /* FORM DAN TOMBOL */
+  input, select, textarea, button {
+    max-width: 100%;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+
+  /* PORTAL KARYAWAN */
+  .employee-app {
+    width: 100%;
+    min-height: 100dvh;
+    flex-direction: column;
+  }
+
+  .employee-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    position: relative;
+    padding: 12px;
+  }
+
+  .employee-main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 14px;
+  }
+
+  .employee-topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+}
+
+@media screen and (max-width: 480px) {
+
+  .login-page {
+    padding: 10px;
+  }
+
+  .login-brand-panel {
+    padding: 20px;
+  }
+
+  .login-form-panel {
+    padding: 24px 18px;
+  }
+
+  .main-content,
+  .employee-main-content {
+    padding: 14px 10px;
+  }
+
+  .welcome {
+    padding: 18px 14px;
+  }
+
+  .welcome-decoration {
+    display: none;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
