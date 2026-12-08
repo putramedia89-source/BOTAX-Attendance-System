@@ -4219,3 +4219,215 @@ body {
   }
 
 }
+
+/* ==========================================
+   BOTAX LOGIN - MOBILE LAYOUT REFINEMENT
+   Desktop layout remains unchanged
+========================================== */
+
+@media (max-width: 768px) {
+
+  #loginPage.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 18px 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  #loginPage .login-container {
+    width: 100%;
+    max-width: 440px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(16, 42, 67, .12);
+  }
+
+  /* Brand header */
+  #loginPage .login-brand-panel {
+    width: 100%;
+    min-height: 0;
+    padding: 22px 22px 20px;
+    display: block;
+  }
+
+  #loginPage .login-brand-content {
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    align-items: center;
+    column-gap: 13px;
+  }
+
+  #loginPage .login-logo {
+    width: 50px;
+    height: 50px;
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  #loginPage .login-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  #loginPage .login-brand-name strong {
+    font-size: 22px;
+  }
+
+  #loginPage .login-brand-name small {
+    font-size: 8px;
+  }
+
+  #loginPage .login-brand-divider {
+    grid-column: 1 / -1;
+    width: 42px;
+    height: 3px;
+    margin: 17px 0 12px;
+  }
+
+  #loginPage .login-brand-heading {
+    grid-column: 1 / -1;
+  }
+
+  #loginPage .login-brand-heading > span {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  #loginPage .login-brand-heading h1 {
+    font-size: 23px;
+    line-height: 1.25;
+    margin: 8px 0;
+    letter-spacing: -.5px;
+  }
+
+  #loginPage .login-brand-heading p {
+    max-width: 100%;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  #loginPage .login-features,
+  #loginPage .login-brand-footer {
+    display: none;
+  }
+
+  /* Login form */
+  #loginPage .login-form-panel {
+    width: 100%;
+    padding: 27px 22px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  #loginPage .login-form-wrapper {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #loginPage .login-form-top {
+    margin-bottom: 24px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  #loginPage .login-heading h2 {
+    font-size: 28px;
+    margin: 9px 0;
+  }
+
+  #loginPage .login-heading p {
+    font-size: 12px;
+    line-height: 1.65;
+    margin-bottom: 23px;
+  }
+
+  /* Administrator / Karyawan tabs */
+  #loginPage .portal-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 22px;
+  }
+
+  #loginPage .portal-tab {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+    font-size: 12px;
+    border-radius: 9px;
+  }
+
+  /* Form fields */
+  #loginPage .form-group {
+    margin-bottom: 17px;
+    gap: 8px;
+  }
+
+  #loginPage .form-group label {
+    font-size: 12px;
+  }
+
+  #loginPage .input-wrapper {
+    width: 100%;
+    height: 49px;
+    border-radius: 9px;
+  }
+
+  #loginPage .input-wrapper input {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  #loginPage .login-submit-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 5px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+
+  #loginPage .login-form-footer {
+    margin-top: 26px;
+    padding-top: 17px;
+  }
+
+  #loginPage .login-form-footer p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  #loginPage.login-page {
+    padding: 10px;
+  }
+
+  #loginPage .login-brand-panel {
+    padding: 18px;
+  }
+
+  #loginPage .login-form-panel {
+    padding: 23px 18px;
+  }
+
+  #loginPage .login-brand-heading h1 {
+    font-size: 21px;
+  }
+
+  #loginPage .login-heading h2 {
+    font-size: 25px;
+  }
+
+}
