@@ -1968,8 +1968,13 @@ function renderFaceError(message) {
 
 function logout() {
   stopFaceCamera();
+  stopEmployeeFaceCamera();
 
-  clearDisplayAdminSession();
+  // Hanya logout admin yang boleh menghapus sesi Display admin.
+  if (loginRole === "admin") {
+    clearDisplayAdminSession();
+  }
+
   accessToken = null;
   employees = [];
   previewRows = [];
@@ -1992,10 +1997,6 @@ function logout() {
 
   setLoginRole("admin");
 }
-
-$("logoutButton")?.addEventListener("click", logout);
-$("employeeLogoutButton")?.addEventListener("click", logout);
-
 // =============================================
 // INISIALISASI
 // =============================================
