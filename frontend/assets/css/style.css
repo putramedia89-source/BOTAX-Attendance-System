@@ -5364,3 +5364,42 @@ min-height: 330px !important;
     padding-top: 10px !important;
     width: 100%;
 }
+
+/* =========================================
+   FIX ICON PORTAL KARYAWAN BOTAX
+========================================= */
+
+/* Hilangkan ikon karakter tambahan yang rusak */
+.employee-nav-item::before,
+.employee-nav-item::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Tampilan wadah ikon */
+.employee-nav-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: currentColor;
+}
+
+/* Tampilan SVG */
+.employee-nav-icon svg {
+  display: block !important;
+  width: 20px;
+  height: 20px;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Pastikan ikon mengikuti warna menu */
+.employee-nav-item {
+  gap: 12px;
+}
