@@ -24,6 +24,9 @@ const allowedOrigins = [
   "http://127.0.0.1:5500",
   "http://localhost:5501",
   "http://127.0.0.1:5501",
+
+  "https://botax-attendance-system.vercel.app",
+
   process.env.FRONTEND_URL,
   process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
@@ -36,6 +39,7 @@ app.use(cors({
       return callback(null, true);
     }
 
+    console.error("CORS blocked origin:", origin);
     return callback(new Error("Origin tidak diizinkan oleh CORS"));
   }
 }));
