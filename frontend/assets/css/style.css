@@ -4472,3 +4472,895 @@ body {
 .employee-sidebar [data-employee-page].active svg {
   color: #FFFFFF;
 }
+.digital-card-back-logo {
+  width: 90px;
+  height: auto;
+  object-fit: contain;
+}
+.digital-card-front-logo {
+  width: 90px !important;
+  height: 90px !important;
+  max-width: 90px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+
+
+/* =========================================================
+   BOTAX DIGITAL CARD - PREMIUM REFINEMENT
+   Override khusus kartu digital; tidak mengubah modul lain.
+========================================================= */
+
+.digital-card-area {
+  width: 100%;
+  padding: 14px 0 24px;
+}
+
+.digital-card-side {
+  width: 100%;
+  margin: 0 auto 34px;
+}
+
+.digital-card-side-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 auto 12px;
+  padding: 7px 13px;
+  border: 1px solid #E5ECF4;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #173B5B;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+.digital-employee-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 780px);
+  aspect-ratio: 85.6 / 54;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(22px, 3.2vw, 32px);
+  overflow: hidden;
+  border: 1px solid rgba(198, 161, 91, .42);
+  border-radius: 18px;
+  color: #FFFFFF;
+  background:
+    linear-gradient(135deg, transparent 0 62%, rgba(23, 105, 210, .22) 62% 75%, transparent 75%),
+    radial-gradient(circle at 88% 8%, rgba(198, 161, 91, .18), transparent 28%),
+    linear-gradient(125deg, #071D33 0%, #103B60 58%, #09233D 100%);
+  box-shadow: 0 18px 42px rgba(16, 42, 67, .18);
+}
+
+.digital-employee-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 270px;
+  height: 270px;
+  right: -105px;
+  bottom: -175px;
+  border: 1px solid rgba(224, 190, 123, .34);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 22px rgba(224, 190, 123, .055),
+    0 0 0 48px rgba(255, 255, 255, .025);
+  pointer-events: none;
+}
+
+.digital-card-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, .17);
+}
+
+.digital-card-front-logo {
+  display: block;
+  width: 90px !important;
+  height: auto !important;
+  max-width: 90px !important;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 0 auto;
+}
+
+.digital-card-header > span {
+  margin-left: auto;
+  padding: 7px 11px;
+  border: 1px solid rgba(224, 190, 123, .72);
+  border-radius: 6px;
+  color: #F0CB83;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.digital-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 20px 0 12px;
+}
+
+.digital-card-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  border: 2px solid #D6B36F;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .09);
+  color: #FFFFFF;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.digital-card-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.digital-card-info > span {
+  color: #E2BD77;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.digital-card-info h2 {
+  margin: 5px 0 14px;
+  color: #FFFFFF;
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.digital-card-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.digital-card-meta > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 11px;
+  border-left: 1px solid rgba(224, 190, 123, .55);
+}
+
+.digital-card-meta > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.digital-card-meta small {
+  color: #B9C9D8;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .8px;
+}
+
+.digital-card-meta strong {
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Barcode rata kiri di bawah area informasi */
+.digital-card-barcode {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  width: 265px;
+  min-width: 0;
+  max-width: 48%;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 7px 12px 6px;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 7px;
+  background: #FFFFFF;
+}
+
+.digital-card-barcode svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 38px;
+}
+
+.digital-card-barcode strong {
+  color: #102A43;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  line-height: 1.2;
+}
+
+.digital-card-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .17);
+  color: #C3D0DC;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .9px;
+}
+
+/* Sisi belakang kartu */
+.digital-employee-card-back {
+  justify-content: flex-start;
+  gap: 9px;
+  background:
+    linear-gradient(135deg, transparent 0 68%, rgba(23, 105, 210, .19) 68% 78%, transparent 78%),
+    radial-gradient(circle at 90% 8%, rgba(198, 161, 91, .16), transparent 28%),
+    linear-gradient(125deg, #071D33 0%, #103B60 58%, #09233D 100%);
+}
+
+.digital-card-back-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.digital-card-back-logo {
+  display: block;
+  width: 90px;
+  max-width: 90px;
+  max-height: 42px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.digital-card-back-heading {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #E7BE73;
+  font-size: clamp(11px, 1.6vw, 16px);
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.digital-card-back-divider {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, rgba(224, 190, 123, .8), transparent);
+}
+
+.digital-card-back-content {
+  position: relative;
+  z-index: 1;
+  color: #FFFFFF;
+}
+
+.digital-card-back-content p {
+  margin: 0 0 12px;
+  color: #D6E0E9;
+  font-size: clamp(9px, 1.2vw, 11px);
+  line-height: 1.5;
+}
+
+.digital-card-back-rules strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #E7BE73;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.digital-card-back-rules ul {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.digital-card-back-rules li {
+  position: relative;
+  padding-left: 14px;
+  color: #F2F5F8;
+  font-size: clamp(9px, 1.15vw, 11px);
+  line-height: 1.35;
+}
+
+.digital-card-back-rules li::before {
+  content: "";
+  position: absolute;
+  top: .48em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #E7BE73;
+}
+
+.digital-card-back-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .17);
+  color: #D7E0E8;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.digital-card-back-footer strong {
+  color: #E7BE73;
+}
+
+/* Tampilan tablet dan HP */
+@media (max-width: 700px) {
+  .digital-card-area {
+    padding: 8px 0 18px;
+  }
+
+  .digital-card-side {
+    margin-bottom: 24px;
+  }
+
+  .digital-employee-card {
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 20px 17px;
+    border-radius: 14px;
+  }
+
+  .digital-card-header {
+    padding-bottom: 13px;
+  }
+
+  .digital-card-front-logo,
+  .digital-card-back-logo {
+    width: 76px !important;
+    max-width: 76px !important;
+    max-height: 38px;
+  }
+
+  .digital-card-body {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 0 12px;
+  }
+
+  .digital-card-avatar {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+    font-size: 21px;
+  }
+
+  .digital-card-info h2 {
+    margin-bottom: 11px;
+    font-size: 16px;
+  }
+
+  .digital-card-meta {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .digital-card-meta > div,
+  .digital-card-meta > div:first-child {
+    padding-left: 8px;
+    border-left: 1px solid rgba(224, 190, 123, .55);
+  }
+
+  .digital-card-barcode {
+    width: 220px;
+    max-width: 100%;
+    margin: 4px 0 0;
+  }
+
+  .digital-card-footer,
+  .digital-card-back-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .digital-employee-card-back {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .digital-card-body {
+    flex-direction: row;
+  }
+
+  .digital-card-header > span {
+    padding: 6px 8px;
+    font-size: 7px;
+  }
+
+  .digital-card-back-heading {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   FIX POSISI BARCODE KARTU DIGITAL BOTAX
+========================================= */
+
+/* Barcode tampak depan rata kiri */
+.digital-employee-card:not(.digital-employee-card-back)
+.digital-card-barcode {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    align-self: flex-start !important;
+    transform: none !important;
+}
+
+/* Ukuran dan isi barcode */
+.digital-card-barcode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    min-width: 280px;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tampilan HP */
+@media (max-width: 760px) {
+    .digital-employee-card:not(.digital-employee-card-back)
+    .digital-card-barcode {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+        width: fit-content;
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+/* =========================================
+   BOTAX DIGITAL CARD - COMPACT REFINEMENT
+========================================= */
+
+/* AREA KARTU */
+.digital-card-area {
+    padding: 3px 0 !important;
+}
+
+/* KARTU DEPAN */
+.digital-employee-card:not(.digital-employee-card-back) {
+    min-height: 0 !important;
+    padding: 22px 28px 16px !important;
+}
+
+/* HEADER */
+.digital-card-header {
+    padding-bottom: 12px !important;
+}
+
+/* AREA INFORMASI KARYAWAN */
+.digital-card-body {
+    padding: 15px 0 8px !important;
+    gap: 18px !important;
+}
+
+/* FOTO / INISIAL */
+.digital-card-avatar {
+    width: 68px !important;
+    height: 68px !important;
+    font-size: 24px !important;
+}
+
+/* NAMA KARYAWAN */
+.digital-card-info h2 {
+    margin: 4px 0 9px !important;
+    font-size: 20px !important;
+}
+
+/* INFORMASI ID, DIVISI, POSISI */
+.digital-card-meta {
+    gap: 20px !important;
+}
+
+/* BARCODE RATA KIRI DAN LEBIH RINGKAS */
+.digital-card-barcode {
+    margin: 2px 0 0 0 !important;
+    min-width: 250px !important;
+    width: fit-content !important;
+    padding: 7px 14px 6px !important;
+    gap: 3px !important;
+    align-items: center !important;
+}
+
+.digital-card-barcode svg {
+    height: 42px !important;
+}
+
+/* FOOTER */
+.digital-card-footer {
+    margin-top: 10px !important;
+    padding-top: 9px !important;
+}
+
+/* =========================================
+   KARTU BELAKANG
+========================================= */
+
+.digital-employee-card-back {
+    min-height: 0 !important;
+    padding: 22px 28px 16px !important;
+}
+
+/* LOGO */
+.digital-card-back-brand {
+    margin-bottom: 8px !important;
+}
+
+/* JUDUL */
+.digital-card-back-heading {
+    margin-top: 5px !important;
+}
+
+/* KONTEN */
+.digital-card-back-content {
+    margin-top: 12px !important;
+}
+
+.digital-card-back-content p {
+    margin-bottom: 12px !important;
+    line-height: 1.5 !important;
+}
+
+.digital-card-back-rules ul {
+    margin-top: 6px !important;
+    padding-left: 18px !important;
+}
+
+.digital-card-back-rules li {
+    margin-bottom: 5px !important;
+    line-height: 1.4 !important;
+}
+
+/* FOOTER BELAKANG */
+.digital-card-back-footer {
+    margin-top: 20px !important;
+    padding-top: 10px !important;
+}
+
+/* JARAK ANTARKARTU */
+.digital-card-side {
+    margin-bottom: 12px !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+    .digital-employee-card:not(.digital-employee-card-back),
+    .digital-employee-card-back {
+        padding: 18px !important;
+    }
+
+    .digital-card-body {
+        gap: 12px !important;
+    }
+
+    .digital-card-barcode {
+        min-width: 0 !important;
+    }
+}
+
+/* ==========================================
+   BOTAX ID CARD - ULTRA COMPACT LAYOUT
+========================================== */
+
+/* KARTU DEPAN DAN BELAKANG */
+.digital-employee-card {
+    min-height: unset !important;
+    height: auto !important;
+    padding: 18px 24px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+}
+
+/* HEADER */
+.digital-card-header {
+    padding-bottom: 9px !important;
+    margin-bottom: 0 !important;
+}
+
+/* INFORMASI KARYAWAN */
+.digital-card-body {
+    padding: 12px 0 5px !important;
+    margin: 0 !important;
+    gap: 14px !important;
+    align-items: center !important;
+}
+
+/* AVATAR */
+.digital-card-avatar {
+    width: 62px !important;
+    height: 62px !important;
+    flex-shrink: 0 !important;
+}
+
+/* NAMA */
+.digital-card-info h2 {
+    margin: 3px 0 6px !important;
+    font-size: 19px !important;
+}
+
+/* DETAIL KARYAWAN */
+.digital-card-meta {
+    margin-top: 4px !important;
+    gap: 14px !important;
+}
+
+/* BARCODE */
+.digital-card-barcode {
+    margin: 5px 0 0 !important;
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    min-width: 225px !important;
+    width: fit-content !important;
+    padding: 6px 12px !important;
+    gap: 2px !important;
+}
+
+/* FOOTER */
+.digital-card-footer {
+    margin-top: 8px !important;
+    padding-top: 7px !important;
+}
+
+/* ==========================================
+   BACK CARD
+========================================== */
+
+.digital-employee-card-back {
+    justify-content: flex-start !important;
+    gap: 0 !important;
+}
+
+.digital-card-back-brand {
+    margin-bottom: 5px !important;
+}
+
+.digital-card-back-heading {
+    margin: 3px 0 0 !important;
+}
+
+.digital-card-back-content {
+    margin-top: 7px !important;
+}
+
+.digital-card-back-content p {
+    margin: 0 0 7px !important;
+    line-height: 1.35 !important;
+}
+
+.digital-card-back-rules {
+    margin-top: 5px !important;
+}
+
+.digital-card-back-rules ul {
+    margin: 4px 0 0 !important;
+    padding-left: 16px !important;
+}
+
+.digital-card-back-rules li {
+    margin-bottom: 3px !important;
+    line-height: 1.3 !important;
+}
+
+.digital-card-back-footer {
+    margin-top: 12px !important;
+    padding-top: 8px !important;
+}
+
+/* JARAK ANTARKARTU */
+.digital-card-side {
+    margin-bottom: 8px !important;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+    .digital-employee-card {
+        padding: 14px !important;
+    }
+
+    .digital-card-body {
+        gap: 10px !important;
+    }
+
+    .digital-card-barcode {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ==========================================
+   BOTAX DIGITAL CARD - COMPACT FINAL FIX
+========================================== */
+
+
+/* KARTU BOTAX - LEBIH TINGGI, ISI TETAP PADAT */
+.digital-employee-card {
+    width: 100% !important;
+    height: 330px !important;
+min-height: 330px !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box;
+    padding: 22px 26px 20px !important;
+    justify-content: flex-start !important;
+}
+
+
+/* Kartu depan */
+.digital-employee-card:not(.digital-employee-card-back) {
+    gap: 0 !important;
+}
+
+.digital-card-header {
+    padding-bottom: 9px !important;
+}
+
+.digital-card-body {
+    padding: 12px 0 5px !important;
+    margin: 0 !important;
+}
+
+.digital-card-avatar {
+    width: 62px !important;
+    height: 62px !important;
+}
+
+.digital-card-info h2 {
+    margin: 3px 0 6px !important;
+}
+
+.digital-card-barcode {
+    margin-top: 5px !important;
+    padding: 6px 12px !important;
+}
+
+.digital-card-barcode svg {
+    height: 38px !important;
+}
+
+.digital-card-footer {
+    margin-top: 8px !important;
+    padding-top: 7px !important;
+}
+
+/* Kartu belakang */
+.digital-employee-card-back {
+    gap: 0 !important;
+}
+
+.digital-card-back-brand {
+    margin-bottom: 4px !important;
+}
+
+.digital-card-back-heading {
+    margin: 3px 0 0 !important;
+}
+
+.digital-card-back-content {
+    margin-top: 7px !important;
+}
+
+.digital-card-back-content p {
+    margin-bottom: 7px !important;
+    line-height: 1.4 !important;
+}
+
+.digital-card-back-rules ul {
+    margin-top: 4px !important;
+}
+
+.digital-card-back-rules li {
+    margin-bottom: 3px !important;
+    line-height: 1.35 !important;
+}
+
+.digital-card-back-footer {
+    margin-top: 12px !important;
+    padding-top: 8px !important;
+}
+
+/* Jarak antar kartu */
+.digital-card-side {
+    margin-bottom: 12px !important;
+}
+
+/* Tampilan HP */
+@media (max-width: 760px) {
+    .digital-employee-card {
+        aspect-ratio: auto !important;
+        padding: 15px !important;
+    }
+}
+
+/* FIX WARNA IKON MENU PORTAL KARYAWAN */
+.employee-nav-item .employee-nav-icon {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 20px !important;
+    min-width: 20px;
+    color: #FFFFFF !important;
+}
+
+.employee-nav-item .employee-nav-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+    display: block;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+
+/* Pastikan ikon tetap putih saat menu aktif */
+.employee-nav-item.active .employee-nav-icon svg,
+.employee-nav-item:hover .employee-nav-icon svg {
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+/* FOOTER KARTU BELAKANG MENEMPEL DI BAWAH */
+.digital-employee-card-back {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.digital-card-back-footer {
+    margin-top: auto !important;
+    padding-top: 10px !important;
+    width: 100%;
+}

@@ -1,5 +1,10 @@
-﻿
-const API_URL = "/api";
+﻿﻿
+const API_URL = (
+  window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
+) && ["5500", "5501"].includes(window.location.port)
+  ? "http://localhost:3000/api"
+  : "/api";
 const MODEL_PATH = "./models";
 
 
@@ -2749,5 +2754,72 @@ $("logoutButton")?.addEventListener(
   stopEmployeeFaceCamera
 );
 
+// ==================================
+// KODE JAVASCRIPT LAMA BOTAX
+// ==================================
+
+// ...kode login, dashboard, navigasi,
+// absensi, dan fungsi lainnya...
 
 
+// =============================================
+// BOTAX MOBILE MENU TOGGLE
+// =============================================
+
+(function initEmployeeMobileMenu() {
+    function setupEmployeeMobileMenu() {
+        const employeePage = document.getElementById("employeePage");
+        const toggleButton = document.getElementById("employeeMobileToggle");
+
+        if (!employeePage || !toggleButton) return;
+
+        // Mencegah event listener terpasang berulang
+        if (toggleButton.dataset.bound === "true") return;
+        toggleButton.dataset.bound = "true";
+
+        function closeEmployeeMenu() {
+            employeePage.classList.remove("employee-menu-open");
+            toggleButton.setAttribute("aria-expanded", "false");
+            toggleButton.setAttribute("aria-label", "Buka menu");
+        }
+
+        toggleButton.addEventListener("click", function (event) {
+            event.stopPropagation();
+
+            const isOpen = employeePage.classList.toggle("employee-menu-open");
+
+            toggleButton.setAttribute("aria-expanded", String(isOpen));
+            toggleButton.setAttribute(
+                "aria-label",
+                isOpen ? "Tutup menu" : "Buka menu"
+            );
+        });
+
+        document.addEventListener("click", function (event) {
+            if (
+                employeePage.classList.contains("employee-menu-open") &&
+                !event.target.closest(".employee-sidebar")
+            ) {
+                closeEmployeeMenu();
+            }
+        });
+
+        employeePage.querySelectorAll(".employee-nav-item").forEach(function (item) {
+            item.addEventListener("click", closeEmployeeMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeEmployeeMenu();
+            }
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", setupEmployeeMobileMenu, {
+            once: true
+        });
+    } else {
+        setupEmployeeMobileMenu();
+    }
+})();
